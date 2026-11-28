@@ -155,7 +155,7 @@
     stripes: D.stripes.map((alt, i) => ({ src: `assets/img/doors/stripes/stripe-${String(i + 1).padStart(2, '0')}.webp`, alt })),
 
     'mirage-insp': M.inspiration.map((p) => ({ src: `${MB}inspiration/${p.img}.webp`, alt: p.tag ? `${p.tag}: ${p.alt}` : p.alt })),
-    'mirage-concepts': M.concepts.map((c, i) => ({ src: `${MB}concepts/concept-${two(i + 1)}.webp`, alt: c.alt })),
+    'mirage-concepts': M.concepts.map((c, i) => ({ src: `${MB}concepts/concept-${two(i + 1)}-rot.webp`, alt: c.alt })),
     'mirage-print': [{ src: `${MB}main-print.webp`, alt: M.mainPrint.alt }],
     'mirage-coords': M.coordinates.map((c, i) => ({ src: `${MB}coordinates/coord-${i + 1}.webp`, alt: c.alt })),
     'mirage-variations': M.variations.map((v, i) => ({ src: `${MB}variations/variation-${i + 1}.webp`, alt: v.alt })),
