@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Pinyon+Script&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Pinyon+Script&family=Questrial&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,6 +24,7 @@
       <a href="#about">About</a>
       <a href="#textures">Textures</a>
       <a href="#doors">Desi Doors</a>
+      <a href="#mirage">Mirage<span class="nav__long"> in Bloom</span></a>
     </nav>
     <button class="nav__btn" id="sound" aria-label="Turn sound on" aria-pressed="false" title="Sound">
       <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -99,7 +100,7 @@
       <div class="doors__block">
         <h3 class="doors__sub"><i>02</i> Final composition</h3>
         <div class="comp">
-          <button class="comp__btn" id="comp-btn" aria-expanded="false" aria-controls="variations">
+          <button class="comp__btn" id="comp-btn" data-variations="variations" aria-expanded="false" aria-controls="variations">
             <img src="assets/img/doors/composition-sm.webp" alt="" width="690" height="900" loading="lazy" decoding="async">
             <span class="comp__hint"><b>✦</b> <span class="comp__hint-open">Tap to see colour variations</span><span class="comp__hint-close">Hide colour variations</span></span>
           </button>
@@ -128,6 +129,48 @@
       </div>
     </section>
 
+    <!-- ===================== MIRAGE IN BLOOM ===================== -->
+    <section class="doors doors--mirage" id="mirage" aria-labelledby="mirage-title">
+      <header class="doors__head">
+        <h2 class="doors__title mirage__title" id="mirage-title"><span>Mirage in bloom</span></h2>
+        <p class="doors__script" aria-hidden="true">a garden from a dream</p>
+      </header>
+
+      <!-- 1 · Inspiration, then the story & palette -->
+      <div class="doors__block">
+        <h3 class="doors__sub"><i>01</i> Inspiration</h3>
+        <ul class="mb-insp" id="mirage-insp"></ul>
+        <div class="mb-story">
+          <p class="mb-story__text" id="mirage-story"></p>
+          <div class="mb-story__palette">
+            <p class="mb-story__label">Colour palette</p>
+            <ul class="mb-palette" id="mirage-palette" aria-label="Colour palette"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 · Concepts -->
+      <div class="doors__block">
+        <h3 class="doors__sub"><i>02</i> Concepts</h3>
+        <ul class="mb-concepts" id="mirage-concepts"></ul>
+      </div>
+
+      <!-- 3 · Main composition → colour variations -->
+      <div class="doors__block">
+        <h3 class="doors__sub"><i>03</i> Main composition</h3>
+        <div class="comp">
+          <button class="comp__btn" id="mirage-comp-btn" data-variations="mirage-variations" aria-expanded="false" aria-controls="mirage-variations">
+            <img src="assets/img/mirage/composition-sm.webp" alt="" width="622" height="900" loading="lazy" decoding="async">
+            <span class="comp__hint"><b>✦</b> <span class="comp__hint-open">Tap to see colour variations</span><span class="comp__hint-close">Hide colour variations</span></span>
+          </button>
+        </div>
+        <div class="variations" id="mirage-variations" hidden>
+          <h3 class="doors__sub doors__sub--pop"><i>04</i> Colour variations</h3>
+          <ul class="variations__list variations__list--4" id="mirage-variations-list"></ul>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       <span>© <span id="year">2026</span> Vasundhara</span>
       <span>Textile Design · NIFT</span>
@@ -151,6 +194,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/textures.js"></script>
   <script src="js/doors.js"></script>
+  <script src="js/mirage.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
