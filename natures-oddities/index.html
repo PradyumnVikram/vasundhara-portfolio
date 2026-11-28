@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nature's Oddities — a print collection</title>
+  <meta name="description" content="Nature's Oddities explores the unexpected beauty of exotic and unusual plants: hand-painted carnivorous plants, rare blooms and curious creatures turned into prints.">
+  <meta name="theme-color" content="#fdf1d8">
+  <meta property="og:title" content="Nature's Oddities">
+  <meta property="og:image" content="assets/video/intro-last.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__mark">Nature's Oddities</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#inspiration">Inspiration</a>
+      <a href="#concept">Concept</a>
+      <a href="#composition">Composition</a>
+      <a href="#repeat">Repeat</a>
+    </nav>
+    <button class="nav__btn" id="replay" aria-label="Replay intro animation" title="Replay intro">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===================== INTRO ANIMATION ===================== -->
+    <section class="hero" id="home">
+      <figure class="hero__frame">
+        <video id="intro" poster="assets/video/intro-first.jpg" muted playsinline preload="auto"
+               aria-label="A hummingbird flies across a botanical frame of pitcher plants and venus flytraps, and a portrait rises in with a golden halo.">
+          <source src="assets/video/intro.mp4" type="video/mp4">
+          <source src="assets/video/intro.webm" type="video/webm">
+        </video>
+      </figure>
+      <div class="hero__text">
+        <p class="hero__kicker">A print collection</p>
+        <h1 class="hero__title"><span>Nature's</span> <span>Oddities</span></h1>
+        <p class="hero__lede">Carnivorous plants, rare blooms and curious creatures, painted by hand and grown into prints.</p>
+        <a class="hero__cta" href="#inspiration">Step into the garden <i aria-hidden="true">↓</i></a>
+      </div>
+    </section>
+
+    <!-- ===================== INSPIRATION ===================== -->
+    <section class="block" id="inspiration" aria-labelledby="insp-title">
+      <h2 class="block__title" id="insp-title"><i>01</i> Inspiration</h2>
+      <ul class="insp" id="insp"></ul>
+    </section>
+
+    <!-- ===================== CONCEPT ===================== -->
+    <section class="block concept" id="concept" aria-labelledby="concept-title">
+      <h2 class="block__title" id="concept-title"><i>02</i> Concept</h2>
+      <div class="concept__grid">
+        <p class="concept__text">Nature's Oddities explores the unexpected beauty of exotic and unusual plants. Inspired by strange forms, intricate structures and untamed growth, it celebrates nature's imperfections, transforming curious botanical details into expressive, organic and visually striking print elements.</p>
+        <div class="concept__side">
+          <h3 class="concept__label">Keywords</h3>
+          <ul class="keywords" id="keywords"></ul>
+          <h3 class="concept__label">Colour palette</h3>
+          <ul class="palette" id="palette" aria-label="Colour palette"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MAIN COMPOSITION ===================== -->
+    <section class="block" id="composition" aria-labelledby="comp-title">
+      <h2 class="block__title" id="comp-title"><i>03</i> Main composition</h2>
+      <div class="slider" data-set="composition">
+        <p class="slider__hint">Swipe to see the colourways <i aria-hidden="true">→</i></p>
+        <div class="slider__track" tabindex="0" aria-label="Main composition and its colourways. Use arrow keys to move between them."></div>
+        <div class="slider__bar">
+          <button class="slider__btn" data-step="-1" aria-label="Previous">←</button>
+          <p class="slider__label"><b class="slider__count">01 / 07</b> <span class="slider__name"></span></p>
+          <button class="slider__btn" data-step="1" aria-label="Next">→</button>
+        </div>
+        <div class="slider__dots"></div>
+      </div>
+    </section>
+
+    <!-- ===================== REPEATING UNIT ===================== -->
+    <section class="block" id="repeat" aria-labelledby="repeat-title">
+      <h2 class="block__title" id="repeat-title"><i>04</i> Repeating unit</h2>
+      <div class="slider" data-set="repeat">
+        <p class="slider__hint">Swipe to see the colourways <i aria-hidden="true">→</i></p>
+        <div class="slider__track" tabindex="0" aria-label="Repeating unit and its colourways. Use arrow keys to move between them."></div>
+        <div class="slider__bar">
+          <button class="slider__btn" data-step="-1" aria-label="Previous">←</button>
+          <p class="slider__label"><b class="slider__count">01 / 07</b> <span class="slider__name"></span></p>
+          <button class="slider__btn" data-step="1" aria-label="Next">→</button>
+        </div>
+        <div class="slider__dots"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Nature's Oddities</span>
+      <span>Hand-painted · Textile print</span>
+      <a href="#home">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__scrim" data-close></div>
+    <figure class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Image, enlarged">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close" data-close aria-label="Close">✕</button>
+    <button class="lightbox__btn lightbox__prev" data-step="-1" aria-label="Previous image">←</button>
+    <button class="lightbox__btn lightbox__next" data-step="1" aria-label="Next image">→</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
