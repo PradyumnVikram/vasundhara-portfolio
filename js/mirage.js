@@ -27,7 +27,7 @@ window.MIRAGE = {
     ['Ginger Biscuit (A)', '#9d512f'], ['Mauve (S)', '#936973'],
   ],
 
-  // hand-painted concept sheets, stripe & check developments, and the placement print
+  // hand-painted concept sheets
   concepts: [
     { ar: 0.75,  alt: 'Gouache concept: olive leaves, navy star flowers and golden fern sprays' },
     { ar: 0.75,  alt: 'Gouache concept: a golden palm frond with pink fern sprigs and olive tufts' },
@@ -36,17 +36,25 @@ window.MIRAGE = {
     { ar: 0.75,  alt: 'Gouache concept: a golden bud among olive and brown leaves with white veining' },
     { ar: 0.75,  alt: 'Gouache concept: blue scroll-veined leaves with gridded golden pods' },
     { ar: 0.75,  alt: 'Gouache concept: a crimson gloriosa bloom with olive leaves and trailing stems' },
-    { ar: 1.801, alt: 'Stripe development in grounding green and carambola yellow' },
-    { ar: 0.937, alt: 'Check development: green and yellow stripes crossed with mauve and pink bands' },
-    { ar: 0.691, alt: 'Placement print: pink and orange florals and fronds on a sand ground' },
   ],
 
-  composition: { alt: 'Main composition: the Mirage in Bloom florals in pink, orange and olive repeated on a sand ground' },
+  composition: { alt: 'Main composition: pink and orange florals, crimson fronds and olive leaves placed on a sand ground' },
 
   variations: [
     { alt: 'Colour variation: magenta and orange-red florals on a blush pink ground' },
     { alt: 'Colour variation: rust and lime florals with green fronds on a pale sage ground' },
     { alt: 'Colour variation: magenta and red florals on a cream ground' },
     { alt: 'Colour variation: magenta and brown florals with olive leaves on a pale lime ground' },
+  ],
+
+  mainPrint: { alt: 'Main print: the Mirage in Bloom florals in pink, orange and olive repeated on a sand ground' },
+
+  // coordinates that sit alongside the main print
+  coordinates: [
+    { ar: 0.938, alt: 'Coordinate check: grounding green and yellow stripes crossed with mauve and pink bands' },
+    { ar: 1.263, alt: 'Coordinate check: olive and yellow crossed with ultra pink and clay' },
+    { ar: 1.411, alt: 'Coordinate plaid: soft pink, sand and sage' },
+    { ar: 0.691, alt: 'Coordinate print: a trailing olive and crimson leaf sprig in vertical rows on sand' },
+    { ar: 0.691, alt: 'Coordinate print: paired orange gloriosa blooms and leaf sprigs on sand' },
   ],
 };

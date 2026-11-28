@@ -110,6 +110,12 @@
         <img src="${MB}concepts/concept-${two(i + 1)}-sm.webp" alt="${c.alt}" loading="lazy" decoding="async">
       </button>
     </li>`).join('');
+  $('#mirage-coords').innerHTML = M.coordinates.map((c, i) => `
+    <li class="mb-coord" style="--ar:${c.ar}">
+      <button class="pop" data-gallery="mirage-coords" data-index="${i}" aria-label="View larger: ${c.alt}">
+        <img src="${MB}coordinates/coord-${i + 1}-sm.webp" alt="${c.alt}" loading="lazy" decoding="async">
+      </button>
+    </li>`).join('');
   $('#mirage-variations-list').innerHTML = M.variations.map((v, i) => `
     <li class="variation">
       <button class="pop" data-gallery="mirage-variations" data-index="${i}" aria-label="View larger: ${v.alt}">
@@ -150,6 +156,8 @@
 
     'mirage-insp': M.inspiration.map((p) => ({ src: `${MB}inspiration/${p.img}.webp`, alt: p.tag ? `${p.tag}: ${p.alt}` : p.alt })),
     'mirage-concepts': M.concepts.map((c, i) => ({ src: `${MB}concepts/concept-${two(i + 1)}.webp`, alt: c.alt })),
+    'mirage-print': [{ src: `${MB}main-print.webp`, alt: M.mainPrint.alt }],
+    'mirage-coords': M.coordinates.map((c, i) => ({ src: `${MB}coordinates/coord-${i + 1}.webp`, alt: c.alt })),
     'mirage-variations': M.variations.map((v, i) => ({ src: `${MB}variations/variation-${i + 1}.webp`, alt: v.alt })),
   };
   const lb = $('#lightbox'), lbImg = $('#lightbox-img'), lbCap = $('#lightbox-cap');
@@ -177,6 +185,7 @@
   board.addEventListener('click', (e) => { const b = e.target.closest('.piece__btn'); if (b) open(+b.dataset.index, 'textures'); });
   $$('#doors, #mirage').forEach((sec) => sec.addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open(+b.dataset.index, b.dataset.gallery); }));
   $('#print-btn').addEventListener('click', () => open(0, 'print'));
+  $('#mirage-print-btn').addEventListener('click', () => open(0, 'mirage-print'));
   lb.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
     const s = e.target.closest('[data-step]'); if (s) show(current + +s.dataset.step);
@@ -230,11 +239,11 @@
   $$('.doors__block').forEach((blk) => {
     gsap.from($$('.doors__sub', blk).filter((h) => !h.closest('.variations')), { opacity: 0, x: -30, duration: 0.9, ease: EASE, stagger: 0.15, scrollTrigger: { trigger: blk, start: 'top 78%' } });
   });
-  ScrollTrigger.batch('.insp__item, .insp__story, .swatch, .mb-insp__item, .mb-story, .mb-concept', {
+  ScrollTrigger.batch('.insp__item, .insp__story, .swatch, .mb-insp__item, .mb-story, .mb-concept, .mb-coord', {
     start: 'top 92%',
     onEnter: (els) => gsap.from(els, { opacity: 0, y: 50, duration: 1, ease: EASE, stagger: 0.08, clearProps: 'transform,opacity' }),
   });
   $$('.insp__palette, .mb-palette').forEach((pal) => gsap.from($$('li', pal), { scaleY: 0, transformOrigin: 'bottom', duration: 0.6, ease: EASE, stagger: 0.05, scrollTrigger: { trigger: pal, start: 'top 92%' } }));
   $$('.comp').forEach((c) => gsap.from($('.comp__btn', c), { opacity: 0, y: 60, rotate: -3, duration: 1.2, ease: EASE, scrollTrigger: { trigger: c, start: 'top 82%' } }));
-  gsap.from('.print__img', { clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: '.print__img', start: 'top 85%' } });
+  document.querySelectorAll('.print__img').forEach((el) => gsap.from(el, { clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } }));
 })();

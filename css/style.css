@@ -332,6 +332,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .variations__list--4 { grid-template-columns: 1fr 1fr; }
 }
 
+/* mirage main print (portrait) with coordinates alongside */
+.print--mirage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.print--mirage .print__img img { max-height: 1100px; object-fit: cover; }
+.mb-coords { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
+.mb-coord { break-inside: avoid; margin-bottom: 14px; }
+.mb-coord img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; background: #fff; box-shadow: 0 10px 24px -14px rgba(60, 30, 40, .5); }
+@media (max-width: 1100px) { .print--mirage { grid-template-columns: 1fr; } .mb-coords { columns: 3; } }
+@media (max-width: 700px) { .mb-coords { columns: 2; column-gap: 10px; } .mb-coord { margin-bottom: 10px; } }
+
 /* ---------- footer -------------------------------------------------------- */
 .footer {
   max-width: 1500px; margin: 0 auto; padding: 24px var(--gutter) 34px;
