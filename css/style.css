@@ -245,6 +245,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* final composition */
 .comp { display: grid; justify-items: center; }
 .comp__btn { position: relative; display: block; width: min(100%, 560px); padding: 0; cursor: pointer; }
+.comp__btn--land { width: min(100%, 900px); }
 .comp__btn img { width: 100%; border: 12px solid #fff; box-shadow: 0 34px 70px -28px rgba(20, 30, 50, .7); transition: transform .6s var(--ease-out); }
 .comp__btn:hover img { transform: translateY(-6px) rotate(-.6deg); }
 .comp__hint {
@@ -269,7 +270,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .variation:nth-child(even) .pop { rotate: 1.5deg; margin-top: 26px; }
 
 /* main print with its stripes & checks */
-.print { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.print { display: block; }
+.print__img--wide { margin-bottom: clamp(48px, 6vw, 90px); }
+.print__row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 36px); align-items: stretch; }
+.print__img--beside { position: relative; min-height: 320px; }
+.print__img--beside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.print__tile { aspect-ratio: 21 / 9; background-position: center top; background-size: auto 100%; background-repeat: repeat-x; box-shadow: 0 30px 60px -28px rgba(20, 30, 50, .7); }
 .print__img { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .print__img img { width: 100%; box-shadow: 0 30px 60px -28px rgba(20, 30, 50, .7); transition: transform .8s var(--ease-out); }
 .print__img:hover img { transform: scale(1.015); }
@@ -281,7 +287,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .insp__story { grid-column: 1 / -1; grid-row: 1; position: static; display: grid; grid-template-columns: 1.4fr 1fr; gap: 0 32px; align-items: end; }
   .insp__name { grid-column: 1 / -1; }
   .insp__palette { margin: 0; }
-  .print { grid-template-columns: 1fr; }
   .stripes { grid-template-columns: repeat(6, 1fr); }
 }
 @media (max-width: 700px) {
@@ -316,7 +321,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .mb-concepts { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 16px; }
 .mb-concept { break-inside: avoid; margin-bottom: 16px; }
-.mb-concept img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; background: #fff; box-shadow: 0 14px 30px -16px rgba(60, 30, 40, .5); }
+.mb-concept img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; background: #fff; box-shadow: 0 14px 30px -16px rgba(60, 30, 40, .5); }
 
 .variations__list--4 { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin-inline: auto; }
 
@@ -333,13 +338,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* mirage main print (portrait) with coordinates alongside */
-.print--mirage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-.print--mirage .print__img img { max-height: 1100px; object-fit: cover; }
 .mb-coords { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
 .mb-coord { break-inside: avoid; margin-bottom: 14px; }
 .mb-coord img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; background: #fff; box-shadow: 0 10px 24px -14px rgba(60, 30, 40, .5); }
-@media (max-width: 1100px) { .print--mirage { grid-template-columns: 1fr; } .mb-coords { columns: 3; } }
-@media (max-width: 700px) { .mb-coords { columns: 2; column-gap: 10px; } .mb-coord { margin-bottom: 10px; } }
+@media (max-width: 1100px) { .mb-coords { columns: 2; } }
+@media (max-width: 700px) {
+  .mb-coords { columns: 2; column-gap: 10px; } .mb-coord { margin-bottom: 10px; }
+  .print__row { grid-template-columns: 1fr; }
+  .print__img--beside { min-height: 0; aspect-ratio: 4 / 3; }
+  .print__tile { aspect-ratio: 4 / 3; }
+}
 
 /* ---------- footer -------------------------------------------------------- */
 .footer {

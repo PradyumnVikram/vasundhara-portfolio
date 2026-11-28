@@ -115,15 +115,16 @@
       <!-- 3 · Main print, with stripes & checks alongside -->
       <div class="doors__block">
         <div class="print">
-          <div class="print__main">
-            <h3 class="doors__sub"><i>04</i> Main print</h3>
-            <button class="print__img" id="print-btn" aria-label="View the main print larger">
-              <img src="assets/img/doors/main-print.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
-            </button>
-          </div>
-          <div class="print__side">
-            <h3 class="doors__sub"><i>05</i> Stripes &amp; checks</h3>
+          <h3 class="doors__sub"><i>04</i> Main print</h3>
+          <button class="print__img print__img--wide" data-gallery="print" aria-label="View the main print larger">
+            <img src="assets/img/doors/main-print.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+          </button>
+          <h3 class="doors__sub"><i>05</i> Stripes &amp; checks</h3>
+          <div class="print__row">
             <ul class="stripes" id="stripes"></ul>
+            <button class="print__img print__img--beside" data-gallery="print" aria-label="View the main print larger">
+              <img src="assets/img/doors/main-print.webp" alt="" loading="lazy" decoding="async">
+            </button>
           </div>
         </div>
       </div>
@@ -159,8 +160,8 @@
       <div class="doors__block">
         <h3 class="doors__sub"><i>03</i> Main composition</h3>
         <div class="comp">
-          <button class="comp__btn" id="mirage-comp-btn" data-variations="mirage-variations" aria-expanded="false" aria-controls="mirage-variations">
-            <img src="assets/img/mirage/composition-sm.webp" alt="" width="622" height="900" loading="lazy" decoding="async">
+          <button class="comp__btn comp__btn--land" id="mirage-comp-btn" data-variations="mirage-variations" aria-expanded="false" aria-controls="mirage-variations">
+            <img src="assets/img/mirage/composition-land-sm.webp" alt="" width="1000" height="750" loading="lazy" decoding="async">
             <span class="comp__hint"><b>✦</b> <span class="comp__hint-open">Tap to see colour variations</span><span class="comp__hint-close">Hide colour variations</span></span>
           </button>
         </div>
@@ -173,15 +174,16 @@
       <!-- 4 · Main print, with its coordinates alongside -->
       <div class="doors__block">
         <div class="print print--mirage">
-          <div class="print__main">
-            <h3 class="doors__sub"><i>05</i> Main print</h3>
-            <button class="print__img" id="mirage-print-btn" aria-label="View the main print larger">
-              <img src="assets/img/mirage/main-print-sm.webp" alt="" width="691" height="1000" loading="lazy" decoding="async">
-            </button>
-          </div>
-          <div class="print__side">
-            <h3 class="doors__sub"><i>06</i> Coordinates</h3>
+          <h3 class="doors__sub"><i>05</i> Main print</h3>
+          <!-- the repeat tiled across the full width -->
+          <button class="print__img print__img--wide print__tile" data-gallery="mirage-print" aria-label="View the main print larger"
+                  style="background-image: url('assets/img/mirage/main-print-sm.webp')"></button>
+          <h3 class="doors__sub"><i>06</i> Coordinates</h3>
+          <div class="print__row">
             <ul class="mb-coords" id="mirage-coords"></ul>
+            <button class="print__img print__img--beside" data-gallery="mirage-print" aria-label="View the main print larger">
+              <img src="assets/img/mirage/main-print-sm.webp" alt="" loading="lazy" decoding="async">
+            </button>
           </div>
         </div>
       </div>

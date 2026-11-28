@@ -105,9 +105,9 @@
   $('#mirage-story').textContent = M.story;
   $('#mirage-palette').innerHTML = M.palette.map(([name, c]) => `<li style="--c:${c}"><span>${name}</span></li>`).join('');
   $('#mirage-concepts').innerHTML = M.concepts.map((c, i) => `
-    <li class="mb-concept" style="--ar:${c.ar}">
+    <li class="mb-concept">
       <button class="pop" data-gallery="mirage-concepts" data-index="${i}" aria-label="View larger: ${c.alt}">
-        <img src="${MB}concepts/concept-${two(i + 1)}-sm.webp" alt="${c.alt}" loading="lazy" decoding="async">
+        <img src="${MB}concepts/concept-${two(i + 1)}-land.webp" alt="${c.alt}" loading="lazy" decoding="async">
       </button>
     </li>`).join('');
   $('#mirage-coords').innerHTML = M.coordinates.map((c, i) => `
@@ -184,8 +184,7 @@
   };
   board.addEventListener('click', (e) => { const b = e.target.closest('.piece__btn'); if (b) open(+b.dataset.index, 'textures'); });
   $$('#doors, #mirage').forEach((sec) => sec.addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open(+b.dataset.index, b.dataset.gallery); }));
-  $('#print-btn').addEventListener('click', () => open(0, 'print'));
-  $('#mirage-print-btn').addEventListener('click', () => open(0, 'mirage-print'));
+  document.querySelectorAll('.print__img').forEach((b) => b.addEventListener('click', () => open(0, b.dataset.gallery)));
   lb.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
     const s = e.target.closest('[data-step]'); if (s) show(current + +s.dataset.step);
@@ -245,5 +244,5 @@
   });
   $$('.insp__palette, .mb-palette').forEach((pal) => gsap.from($$('li', pal), { scaleY: 0, transformOrigin: 'bottom', duration: 0.6, ease: EASE, stagger: 0.05, scrollTrigger: { trigger: pal, start: 'top 92%' } }));
   $$('.comp').forEach((c) => gsap.from($('.comp__btn', c), { opacity: 0, y: 60, rotate: -3, duration: 1.2, ease: EASE, scrollTrigger: { trigger: c, start: 'top 82%' } }));
-  document.querySelectorAll('.print__img').forEach((el) => gsap.from(el, { clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+  document.querySelectorAll('.print__img--wide').forEach((el) => gsap.from(el, { clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } }));
 })();
