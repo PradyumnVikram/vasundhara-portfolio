@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Pinyon+Script&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -23,6 +23,7 @@
     <nav class="nav__links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#textures">Textures</a>
+      <a href="#doors">Desi Doors</a>
     </nav>
     <button class="nav__btn" id="sound" aria-label="Turn sound on" aria-pressed="false" title="Sound">
       <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -73,6 +74,60 @@
       <ul class="collage" id="collage"></ul>
     </section>
 
+    <!-- ===================== DESI DOORS ===================== -->
+    <section class="doors" id="doors" aria-labelledby="doors-title">
+      <header class="doors__head">
+        <h2 class="doors__title" id="doors-title"><span>Desi Doors</span></h2>
+        <p class="doors__script" aria-hidden="true">Art nouveau style</p>
+      </header>
+
+      <!-- 1 · Inspiration -->
+      <div class="doors__block">
+        <h3 class="doors__sub"><i>01</i> Inspiration</h3>
+        <div class="insp">
+          <ul class="insp__desi" id="insp-desi"></ul>
+          <div class="insp__story">
+            <p class="insp__name">Hector Guimard</p>
+            <p class="insp__text">This print concept draws inspiration from embellished desi street doors interpreted through the fluid elegance of Art Nouveau. Architectural design elements such as framed structures, symmetry and rhythmic repetition merge with organic botanical forms. Whiplash flow lines create visual continuity and graceful movement across the surface. Aged textures and muted heritage tones enhance depth, transforming everyday seen structures into a continuous flowy form of motifs and prints.</p>
+            <ul class="insp__palette" id="insp-palette" aria-label="Colour palette"></ul>
+          </div>
+          <ul class="insp__nouveau" id="insp-nouveau"></ul>
+        </div>
+      </div>
+
+      <!-- 2 · Final composition → colour variations -->
+      <div class="doors__block">
+        <h3 class="doors__sub"><i>02</i> Final composition</h3>
+        <div class="comp">
+          <button class="comp__btn" id="comp-btn" aria-expanded="false" aria-controls="variations">
+            <img src="assets/img/doors/composition-sm.webp" alt="" width="690" height="900" loading="lazy" decoding="async">
+            <span class="comp__hint"><b>✦</b> <span class="comp__hint-open">Tap to see colour variations</span><span class="comp__hint-close">Hide colour variations</span></span>
+          </button>
+          <p class="visually-hidden" id="comp-alt"></p>
+        </div>
+        <div class="variations" id="variations" hidden>
+          <h3 class="doors__sub doors__sub--pop"><i>03</i> Colour variations</h3>
+          <ul class="variations__list" id="variations-list"></ul>
+        </div>
+      </div>
+
+      <!-- 3 · Main print, with stripes & checks alongside -->
+      <div class="doors__block">
+        <div class="print">
+          <div class="print__main">
+            <h3 class="doors__sub"><i>04</i> Main print</h3>
+            <button class="print__img" id="print-btn" aria-label="View the main print larger">
+              <img src="assets/img/doors/main-print.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="print__side">
+            <h3 class="doors__sub"><i>05</i> Stripes &amp; checks</h3>
+            <ul class="stripes" id="stripes"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       <span>© <span id="year">2026</span> Vasundhara</span>
       <span>Textile Design · NIFT</span>
@@ -83,18 +138,19 @@
   <!-- ===================== LIGHTBOX ===================== -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox__scrim" data-close></div>
-    <figure class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Texture, enlarged">
+    <figure class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Image, enlarged">
       <img id="lightbox-img" alt="">
       <figcaption id="lightbox-cap"></figcaption>
     </figure>
     <button class="lightbox__btn lightbox__close" data-close aria-label="Close">✕</button>
-    <button class="lightbox__btn lightbox__prev" data-step="-1" aria-label="Previous texture">←</button>
-    <button class="lightbox__btn lightbox__next" data-step="1" aria-label="Next texture">→</button>
+    <button class="lightbox__btn lightbox__prev" data-step="-1" aria-label="Previous image">←</button>
+    <button class="lightbox__btn lightbox__next" data-step="1" aria-label="Next image">→</button>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/textures.js"></script>
+  <script src="js/doors.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>
