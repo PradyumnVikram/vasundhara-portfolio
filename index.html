@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vasundhara — Imagination &amp; Material</title>
+  <meta name="description" content="Portfolio of Vasundhara: a design student exploring the relationship between imagination and material.">
+  <meta name="theme-color" content="#7398bd">
+  <meta property="og:title" content="Vasundhara — Imagination &amp; Material">
+  <meta property="og:description" content="Where an idea can take shape through experimentation, and even the simplest fabric can become something entirely new.">
+  <meta property="og:image" content="assets/video/banner-last.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__mark">Vasundhara</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav__btn" id="sound" aria-label="Turn sound on" aria-pressed="false" title="Sound">
+      <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="ic-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="nav__btn nav__replay" id="replay" aria-label="Replay intro animation" title="Replay intro">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===================== LANDING BANNER ===================== -->
+    <section class="banner" id="home" aria-label="Animated moodboard banner">
+      <h1 class="visually-hidden">Vasundhara: imagination and material</h1>
+      <video class="banner__video" id="banner-video" poster="assets/video/banner-first.jpg"
+             muted playsinline preload="auto" aria-label="A collage of doors, windows, swans and ironwork opens into a portrait of Vasundhara and the words: I'm fascinated by the relationship between imagination and material, where an idea can take shape through experimentation, and even the simplest fabric can become something entirely new.">
+        <source src="assets/video/banner.mp4" type="video/mp4">
+        <source src="assets/video/banner.webm" type="video/webm">
+      </video>
+      <a href="#work" class="banner__hint" id="banner-hint">The moodboard · imagination &amp; material <i aria-hidden="true">→</i></a>
+      <a href="#about" class="scroll-cue" id="scroll-cue" aria-label="Scroll to About">
+        <span>Scroll</span><i></i>
+      </a>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__corners" aria-hidden="true">
+        <span>About</span><span>Imagination · Material · Experiment</span>
+      </div>
+
+      <div class="aboutme" id="aboutme">
+        <h2 class="visually-hidden" id="about-title">Hello, I'm Vasundhara</h2>
+        <p class="aboutme__word aboutme__word--hello" aria-hidden="true">Hello</p>
+
+        <figure class="aboutme__photo">
+          <!-- the golden half-open door from the banner -->
+          <span class="aboutme__door" aria-hidden="true"><i></i><i></i></span>
+          <span class="aboutme__frame">
+            <img src="assets/img/portrait.webp" alt="Vasundhara in a white top and red scarf, framed in an oval of blue lace" width="408" height="446" loading="lazy" decoding="async">
+          </span>
+        </figure>
+
+        <p class="aboutme__word aboutme__word--name" aria-hidden="true">I'm Vasundhara</p>
+
+        <!-- EDIT ME: these six notes are drawn from the banner and its quote.
+             Swap in Vasundhara's own facts: course, college, what she loves to make. -->
+        <ul class="aboutme__notes">
+          <li class="note note--l" style="--x: 0%; --y: 27%">
+            <span class="hand">Imagination on one side, material on the other, and I work in between</span>
+            <svg class="note__arrow" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" d="M6 18 C 40 8, 80 20, 108 50"/><path class="draw" d="M94 46 L108 50 L106 35"/></svg>
+          </li>
+          <li class="note note--l" style="--x: 0%; --y: 40%">
+            <span class="hand">An idea only takes shape once I start experimenting</span>
+            <svg class="note__arrow" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" d="M8 40 C 40 60, 80 50, 110 28"/><path class="draw" d="M96 26 L110 28 L104 41"/></svg>
+          </li>
+          <li class="note note--l" style="--x: 0%; --y: 53%">
+            <span class="hand">Even the simplest fabric can become something entirely new</span>
+            <svg class="note__arrow" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" d="M6 30 C 30 10, 60 52, 110 34"/><path class="draw" d="M97 28 L110 34 L99 44"/></svg>
+          </li>
+
+          <li class="note note--r" style="--x: 70%; --y: 27%">
+            <svg class="note__arrow" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" d="M114 22 C 80 6, 40 22, 12 48"/><path class="draw" d="M26 46 L12 48 L15 34"/></svg>
+            <span class="hand">I collect doorways, old windows &amp; wrought ironwork</span>
+          </li>
+          <li class="note note--r" style="--x: 70%; --y: 40%">
+            <svg class="note__arrow" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" d="M112 46 C 80 64, 44 50, 10 28"/><path class="draw" d="M24 25 L10 28 L17 40"/></svg>
+            <span class="hand">Swans, folded fans &amp; faded prints fill my moodboards</span>
+          </li>
+          <li class="note note--r" style="--x: 70%; --y: 53%">
+            <svg class="note__arrow" viewBox="0 0 120 70" aria-hidden="true"><path class="draw" d="M114 30 C 86 52, 50 12, 10 34"/><path class="draw" d="M23 27 L10 34 L22 43"/></svg>
+            <span class="hand">There is always golden light behind a half-open door</span>
+          </li>
+        </ul>
+
+        <!-- flourishes & sparkles, as in the banner -->
+        <svg class="doodle doodle--spark1" viewBox="0 0 40 40" aria-hidden="true"><path class="fill" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="doodle doodle--spark2" viewBox="0 0 40 40" aria-hidden="true"><path class="fill" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="doodle doodle--spark3" viewBox="0 0 40 40" aria-hidden="true"><path class="fill" d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="doodle doodle--flourish1" viewBox="0 0 200 110" aria-hidden="true"><path class="draw" d="M6 96 C 40 96, 60 70, 70 50 C 82 26, 112 12, 134 26 C 152 38, 144 64, 124 62 C 108 60, 108 40, 122 40"/><path class="draw" d="M70 50 C 92 62, 130 82, 190 70"/><path class="draw" d="M100 70 c 6 -14, 22 -14, 24 -4"/></svg>
+        <svg class="doodle doodle--flourish2" viewBox="0 0 200 110" aria-hidden="true"><path class="draw" d="M194 14 C 160 14, 140 40, 130 60 C 118 84, 88 98, 66 84 C 48 72, 56 46, 76 48 C 92 50, 92 70, 78 70"/><path class="draw" d="M130 60 C 108 48, 70 28, 10 40"/><path class="draw" d="M100 40 c -6 14, -22 14, -24 4"/></svg>
+
+        <a class="aboutme__cta hand" href="#contact">
+          <span>Let's turn an idea into something new, together</span>
+          <span>say hello
+            <svg viewBox="0 0 220 18" aria-hidden="true"><path class="draw" d="M4 10 C 60 16, 140 2, 216 10"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>Imagination &amp; material</span><b>✦</b><span>an idea takes shape</span><b>✦</b><span>through experimentation</span><b>✦</b><span>the simplest fabric</span><b>✦</b><span>something entirely new</span><b>✦</b>
+        <span>Imagination &amp; material</span><b>✦</b><span>an idea takes shape</span><b>✦</b><span>through experimentation</span><b>✦</b><span>the simplest fabric</span><b>✦</b><span>something entirely new</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ===================== WORK ===================== -->
+    <section class="work sheet" id="work">
+      <span class="rule rule--h" style="--top: 92px"></span>
+      <span class="rule rule--v rule--right" style="--left: calc(100% - 24px)"></span>
+      <p class="label label--corner reveal-label">From the moodboard</p>
+
+      <header class="work__head">
+        <h2 class="duo duo--right">
+          <span class="duo__script">My Work</span>
+          <span class="duo__block" data-split>Work</span>
+        </h2>
+        <div class="filters" role="tablist" aria-label="Filter pieces" id="filters">
+          <button class="is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button data-filter="architecture" role="tab" aria-selected="false">Architecture</button>
+          <button data-filter="ornament" role="tab" aria-selected="false">Ornament</button>
+          <button data-filter="textile" role="tab" aria-selected="false">Textile &amp; Print</button>
+        </div>
+      </header>
+
+      <ol class="projects" id="projects"></ol>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact sheet" id="contact">
+      <span class="rule rule--h" style="--top: 92px"></span>
+      <span class="rule rule--v" style="--left: 24px"></span>
+      <p class="label label--corner reveal-label">Let's make something</p>
+
+      <h2 class="duo duo--center">
+        <span class="duo__script">Say Hello</span>
+        <span class="duo__block" data-split>Contact</span>
+      </h2>
+
+      <!-- EDIT ME: replace with Vasundhara's email and Instagram, e.g.
+           <a class="contact__mail" href="mailto:name@example.com">name@example.com</a> -->
+      <p class="contact__mail contact__mail--soon">Contact details coming soon</p>
+      <ul class="contact__links">
+        <li><a href="#home">Back to the moodboard</a></li>
+      </ul>
+
+      <!-- a line-drawn doorway with its golden glow (callback to the banner) -->
+      <svg class="contact__door" viewBox="0 0 300 380" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="62%" r="60%">
+            <stop offset="0" stop-color="#fff3d6"/><stop offset=".55" stop-color="#e9c789"/><stop offset="1" stop-color="#e9c789" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path class="door-glow" d="M70 360 V150 A80 80 0 0 1 230 150 V360 Z"/>
+        <path class="door-line" d="M60 366 V150 A90 90 0 0 1 240 150 V366"/>
+        <path class="door-line" d="M70 150 A80 80 0 0 1 230 150"/>
+        <path class="door-line" d="M150 70 V150 M150 150 L96 96 M150 150 L204 96 M150 150 L78 132 M150 150 L222 132"/>
+        <path class="door-line" d="M70 150 H230"/>
+        <path class="door-leaf" d="M70 150 L40 170 V376 L70 360 Z"/>
+        <path class="door-leaf" d="M230 150 L260 170 V376 L230 360 Z"/>
+        <path class="door-line" d="M20 366 H280"/>
+        <g class="door-sparks">
+          <path d="M150 230 c1 9 4 12 13 13 c-9 1 -12 4 -13 13 c-1 -9 -4 -12 -13 -13 c9 -1 12 -4 13 -13z"/>
+          <path d="M112 290 c.6 6 2.6 8 8.6 8.6 c-6 .6 -8 2.6 -8.6 8.6 c-.6 -6 -2.6 -8 -8.6 -8.6 c6 -.6 8 -2.6 8.6 -8.6z"/>
+          <path d="M190 300 c.6 6 2.6 8 8.6 8.6 c-6 .6 -8 2.6 -8.6 8.6 c-.6 -6 -2.6 -8 -8.6 -8.6 c6 -.6 8 -2.6 8.6 -8.6z"/>
+        </g>
+      </svg>
+
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Vasundhara</span>
+        <span>Made with fabric &amp; imagination</span>
+        <a href="#home">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ===================== PROJECT DRAWER ===================== -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__scrim" data-close></div>
+    <article class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="drawer__close" data-close aria-label="Close">✕</button>
+      <div class="drawer__cover" id="drawer-cover"></div>
+      <div class="drawer__body">
+        <p class="label" id="drawer-meta"></p>
+        <h3 id="drawer-title"></h3>
+        <p id="drawer-desc"></p>
+        <dl class="drawer__facts" id="drawer-facts"></dl>
+      </div>
+    </article>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
