@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasundhara Vyas</title>
+<style>
+  @font-face { font-family: 'Playfair'; font-weight: 700; src: url(fonts/playfair-display-latin-700-normal.woff2); }
+  @font-face { font-family: 'Playfair'; font-weight: 700; font-style: italic; src: url(fonts/playfair-display-latin-700-italic.woff2); }
+  @font-face { font-family: 'Playfair'; font-weight: 800; font-style: italic; src: url(fonts/playfair-display-latin-800-italic.woff2); }
+  @font-face { font-family: 'Poppins'; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: 'Poppins'; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: 'Poppins'; font-weight: 600; src: url(fonts/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: 'Poppins'; font-weight: 800; src: url(fonts/poppins-latin-800-normal.woff2); }
+
+  @page { size: 420px 870px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 420px; height: 870px; }
+  body { font-family: 'Poppins', sans-serif; background: #fbf6ea; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* ---- header: watercolour blue, stacked photos, greeting ---- */
+  .top {
+    position: relative; height: 380px; overflow: hidden;
+    background: #7398bd url(watercolour.jpg) center / 520px repeat;
+  }
+  .top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(47,74,107,.35), transparent 40%); pointer-events: none; }
+  .stack { position: absolute; left: 14px; top: 62px; scale: .88; transform-origin: 0 0; width: 190px; height: 250px; }
+  .stack img { position: absolute; border: 6px solid #fbf6ea; box-shadow: 0 10px 24px -8px rgba(20,30,60,.55); object-fit: cover; }
+  .stack .s1 { width: 150px; height: 190px; left: -6px; top: 18px; rotate: -11deg; }
+  .stack .s2 { width: 150px; height: 190px; left: 52px; top: 40px; rotate: 9deg; }
+  .stack .s3 { width: 140px; height: 180px; left: 18px; top: 0; rotate: -3deg; }
+  .stack .face { width: 156px; height: 196px; left: 20px; top: 34px; rotate: 2deg; z-index: 3; border-width: 7px; }
+  .spark { position: absolute; fill: #fbf6ea; }
+  .greet { position: absolute; right: 20px; top: 104px; width: 190px; text-align: right; color: #fbf6ea; z-index: 2; text-shadow: 0 2px 14px rgba(30,45,75,.45); }
+  .greet .hi { font: italic 700 28px/1 'Playfair', serif; color: #e9c789; }
+  .greet .name1 { font: italic 800 35px/1.05 'Playfair', serif; margin-top: 12px; letter-spacing: -0.01em; }
+  .greet .name2 { font: italic 800 35px/1.05 'Playfair', serif; letter-spacing: -0.01em; }
+
+  /* ---- body: name, role, tabs ---- */
+  .who { text-align: center; padding: 26px 20px 20px; border-bottom: 1.5px solid #2f4a6b; background: #fbf6ea; }
+  .who h1 { margin: 0; font: 600 30px/1.1 'Poppins', sans-serif; color: #1f2a3d; letter-spacing: -0.02em; }
+  .who p { margin: 6px 0 0; font: 400 16px/1.3 'Poppins', sans-serif; color: #6b1424; }
+
+  .tabs { list-style: none; margin: 0; padding: 0; background: #fff; }
+  .tabs a {
+    display: flex; align-items: center; justify-content: center; gap: 12px; height: 64px;
+    border-bottom: 1px solid #9db4cd; text-decoration: none;
+    font: 500 19px/1 'Poppins', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: #2f5f93;
+  }
+  .tabs svg { width: 20px; height: 20px; flex: none; }
+
+  .wa { display: flex; align-items: center; gap: 16px; padding: 18px 26px 0; text-decoration: none; }
+  .wa img { width: 96px; height: 96px; border: 1px solid #ddd; padding: 4px; background: #fff; border-radius: 8px; }
+  .wa span { font: 400 12.5px/1.5 'Poppins', sans-serif; color: #4a5b70; }
+  .wa b { display: block; font-weight: 600; color: #1f9d55; font-size: 13.5px; margin-bottom: 2px; }
+  @media screen {
+    html { background: #2f4a6b; height: auto; width: auto; }
+    body { margin: 0 auto; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+    @media (max-width: 440px) { body { width: 100vw; zoom: calc(100vw / 420px); } }
+  }
+</style>
+</head>
+<body>
+  <section class="top">
+    <div class="stack">
+      <img class="s1" src="t2.jpg" alt="">
+      <img class="s2" src="t3.jpg" alt="">
+      <img class="s3" src="t1.jpg" alt="">
+      <img class="face" src="face.jpg" alt="Vasundhara Vyas">
+    </div>
+    <svg class="spark" style="left:200px;top:40px;width:22px" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+    <svg class="spark" style="left:370px;top:300px;width:16px;fill:#e9c789" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+    <div class="greet">
+      <div class="hi">Hi, I am</div>
+      <div class="name1">Vasundhara</div>
+      <div class="name2">Vyas</div>
+    </div>
+  </section>
+
+  <section class="who">
+    <h1>Vasundhara Vyas</h1>
+    <p>Textile Design Student · NIFT</p>
+  </section>
+
+  <ul class="tabs">
+    <li><a href="https://vasundhara-portfolio-three.vercel.app/#doors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Website</a></li>
+    <li><a href="https://www.instagram.com/vasundhara.vys?avpt=MW0wYTk4dmNncGp1bw%3D%3D&amp;utm_source=qr">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+    <li><a href="https://www.linkedin.com/uas/login?session_redirect=%2Fqr%2FAQCaJDkVwj0DxggP3dc8TedMq1NXeDlaiT_ReVT96K2lhLWSPS7QEOYtF92Z4XVaWlBA7mq1_3Lxzhxj916dp3NCVYSkaLFfn_c&amp;skipRedirect=true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.3v.2M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.8 2.6-2.8s2.4 1 2.4 2.7V17"/></svg>LinkedIn</a></li>
+    <li><a href="https://wa.me/qr/LY7BPCARXWQJO1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 8.5c0 3.5 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.6-2.6l.9-1-1-2z" fill="currentColor" stroke="none"/></svg>Contact me</a></li>
+  </ul>
+
+  <a class="wa" href="https://wa.me/qr/LY7BPCARXWQJO1">
+    <img src="qr.png" alt="WhatsApp QR code">
+    <span><b>Add me on WhatsApp</b>Tap “Contact me”, or scan this code with your WhatsApp camera.</span>
+  </a>
+</body>
+</html>
