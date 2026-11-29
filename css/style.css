@@ -23,6 +23,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -348,6 +349,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .print__img--beside { min-height: 0; aspect-ratio: 4 / 3; }
   .print__tile { aspect-ratio: 4 / 3; }
 }
+
+/* ---------- surface design: an indigo-and-madder print table -------------- */
+.doors--surface { --stone: #f1ece4; --teal-ink: #1f4e9c; --bark: #2b2a33; --navy-ink: #2b2a33; --azure: #c8243a; margin-top: 0; }
+.surface__title span { font: 800 clamp(48px, 7vw, 112px)/.9 var(--f-sans); letter-spacing: -.05em; text-transform: uppercase; transform: none; margin-right: 0; color: var(--teal-ink); }
+.doors--surface .doors__sub i { color: var(--azure); }
+.doors--surface .comp__btn--land img { max-height: 78vh; object-fit: cover; }
+.sd-techniques { margin-top: clamp(56px, 6vw, 90px); display: grid; gap: clamp(20px, 3vw, 40px); }
+.sd-group { border-top: 1px solid color-mix(in srgb, var(--bark) 20%, transparent); padding-top: clamp(16px, 2vw, 24px); }
+.sd-toggle { width: 100%; margin: 0; cursor: pointer; text-align: left; }
+.sd-toggle__icon { margin-left: auto; align-self: center; display: inline-grid; place-items: center; width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; font: 500 .6em/1 var(--f-sans); transition: transform .5s var(--ease-out), background .3s, color .3s; }
+.sd-toggle:hover .sd-toggle__icon { background: var(--bark); color: var(--stone); }
+.sd-toggle.is-open .sd-toggle__icon { transform: rotate(45deg); }
+.sd-list { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 2vw, 26px); }
+.sd-item { flex: 0 1 clamp(200px, 26vw, 360px); }
+.sd-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 8px solid #fff; box-shadow: 0 18px 34px -16px rgba(20, 30, 50, .55); }
+@media (max-width: 700px) { .sd-item { flex-basis: calc(50% - 8px); } .sd-list[data-set="screen"] .sd-item { flex-basis: 80%; } }
+@media (max-width: 600px) { .nav__wide { display: none; } }
 
 /* ---------- footer -------------------------------------------------------- */
 .footer {

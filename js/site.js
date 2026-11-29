@@ -125,7 +125,7 @@
 
   // each main composition opens and closes its own colour variations
   const COMP_ALT = { 'comp-btn': D.composition.alt, 'mirage-comp-btn': M.composition.alt };
-  $$('.comp__btn').forEach((btn) => {
+  $$('.comp__btn[data-variations]').forEach((btn) => {
     const vars = document.getElementById(btn.dataset.variations), alt = COMP_ALT[btn.id];
     btn.setAttribute('aria-label', `${alt}. Show colour variations`);
     btn.addEventListener('click', () => {
@@ -159,6 +159,9 @@
     'mirage-print': [{ src: `${MB}main-print.webp`, alt: M.mainPrint.alt }],
     'mirage-coords': M.coordinates.map((c, i) => ({ src: `${MB}coordinates/coord-${i + 1}.webp`, alt: c.alt })),
     'mirage-variations': M.variations.map((v, i) => ({ src: `${MB}variations/variation-${i + 1}.webp`, alt: v.alt })),
+    ...Object.fromEntries(['transfer', 'block', 'screen'].map((k) =>
+      ['sd-' + k, SURFACE[k].map((alt, i) => ({ src: `assets/img/surface/${k}-${i + 1}.webp`, alt }))])),
+    'sd-main': [{ src: 'assets/img/surface/main-1.webp', alt: SURFACE.main }],
   };
   const lb = $('#lightbox'), lbImg = $('#lightbox-img'), lbCap = $('#lightbox-cap');
   let gallery = GALLERIES.textures, current = 0, lastFocus = null;
@@ -183,7 +186,40 @@
     lastFocus && lastFocus.focus();
   };
   board.addEventListener('click', (e) => { const b = e.target.closest('.piece__btn'); if (b) open(+b.dataset.index, 'textures'); });
-  $$('#doors, #mirage').forEach((sec) => sec.addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open(+b.dataset.index, b.dataset.gallery); }));
+  /* ---------- surface design: image → techniques → each technique's prints ---- */
+  const sdPop = (els) => {
+    if (!hasGsap || reduce) return;
+    gsap.fromTo(els, { opacity: 0, y: 40, scale: 0.6, rotate: (i) => (i % 2 ? 6 : -6) },
+      { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 0.85, ease: 'back.out(1.5)', stagger: 0.14, clearProps: 'transform' });
+  };
+  const sdToggle = (btn, panel, then) => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    btn.setAttribute('aria-expanded', opening);
+    btn.classList.toggle('is-open', opening);
+    if (opening) then();
+    if (hasGsap) ScrollTrigger.refresh();
+  };
+  $$('.sd-list').forEach((ul) => {
+    const k = ul.dataset.set;
+    ul.innerHTML = SURFACE[k].map((alt, i) => `
+      <li class="sd-item">
+        <button class="pop" data-gallery="sd-${k}" data-index="${i}" aria-label="View larger: ${alt}">
+          <img src="assets/img/surface/${k}-${i + 1}-sm.webp" alt="${alt}" loading="lazy" decoding="async">
+        </button>
+      </li>`).join('');
+  });
+  const sdBtn = $('#surface-btn'), sdTech = $('#surface-techniques');
+  sdBtn.setAttribute('aria-label', `${SURFACE.main}. Show techniques`);
+  sdBtn.addEventListener('click', () => sdToggle(sdBtn, sdTech, () => {
+    sdPop($$('.sd-group', sdTech));
+    setTimeout(() => sdTech.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 250);
+  }));
+  $$('.sd-toggle').forEach((btn) => {
+    const ul = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => sdToggle(btn, ul, () => sdPop($$('.sd-item', ul))));
+  });
+  $$('#doors, #mirage, #surface').forEach((sec) => sec.addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open(+b.dataset.index, b.dataset.gallery); }));
   document.querySelectorAll('.print__img').forEach((b) => b.addEventListener('click', () => open(0, b.dataset.gallery)));
   lb.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
