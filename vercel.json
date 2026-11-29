@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "yashika(-verma)?\\.vercel\\.app" }],
+      "destination": "/natures-oddities/index.html"
+    }
+  ]
+}
