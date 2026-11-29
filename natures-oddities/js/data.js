@@ -44,4 +44,26 @@ window.ODD = {
     { src: 'repeats/repeat-5', name: 'Lime & ochre', alt: 'Repeat in green, ochre and violet on pale lime' },
     { src: 'repeats/repeat-6', name: 'Orchid & wine', alt: 'Repeat in violet and wine red on orchid pink' },
   ],
+
+  // hand-painted studies behind the print: the first is shown, the rest pop out on click
+  ideation: [
+    { alt: 'Study of hanging pitcher plants with star flowers and golden grasses' },
+    { alt: 'Study of a spotted pitcher plant, venus flytraps, a hummingbird and a dragonfly' },
+    { alt: 'Study of a cobra lily with a hanging orange bell flower and golden sprigs' },
+    { alt: 'Study of a hummingbird among trailing vines, a sundew and a speckled pitcher' },
+    { alt: 'The full painted composition that became the print' },
+  ],
+
+  coordinates: [
+    { name: 'Cobra lily half-drop', alt: 'Coordinate: cobra lilies and orange bell flowers in a half-drop repeat on black' },
+    { name: 'Mirrored cobra lily', alt: 'Coordinate: cobra lilies and bell flowers mirrored into a symmetrical repeat on black' },
+    { name: 'Pitcher & sprig', alt: 'Coordinate: hanging pitchers and leaf sprigs in a tight repeat on black' },
+  ],
+
+  stripes: [
+    { name: 'Ochre & orchid plaid', alt: 'Dry-brush plaid in ochre, apricot and orchid' },
+    { name: 'Foliage stripe', alt: 'Mirrored stripe of olive, orange and yellow leaves' },
+    { name: 'Crimson & cerulean check', alt: 'Chalky check in crimson, cerulean and olive' },
+    { name: 'Oxblood & lime grid', alt: 'Fine scratched grid check in oxblood and lime' },
+  ],
 };

@@ -44,6 +44,9 @@
     inspiration: ODD.inspiration.map((p) => ({ src: `${IMG}inspiration/${p.img}.webp`, alt: p.alt })),
     composition: ODD.composition.map((s) => ({ src: `${IMG}${s.src}.webp`, alt: `${s.name}: ${s.alt}` })),
     repeat: ODD.repeat.map((s) => ({ src: `${IMG}${s.src}.webp`, alt: `${s.name}: ${s.alt}` })),
+    ideation: ODD.ideation.map((s, i) => ({ src: `${IMG}ideation/ideation-${i + 1}.webp`, alt: s.alt })),
+    coordinates: ODD.coordinates.map((s, i) => ({ src: `${IMG}coordinates/coord-${i + 1}.webp`, alt: `${s.name}: ${s.alt}` })),
+    stripes: ODD.stripes.map((s, i) => ({ src: `${IMG}stripes/stripe-${i + 1}.webp`, alt: `${s.name}: ${s.alt}` })),
   };
   const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
   let gal = [], cur = 0, lastFocus = null;
@@ -61,6 +64,35 @@
     lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = ''; lastFocus && lastFocus.focus();
   };
+  const card = (set, dir, file, s, i) => `
+    <li class="card">
+      <button class="pop" data-gallery="${set}" data-index="${i}" aria-label="View larger: ${s.name || s.alt}">
+        <img src="${IMG}${dir}/${file}-${i + 1}-sm.webp" alt="${s.alt}" loading="lazy" decoding="async">
+      </button>
+      ${s.name ? `<p class="card__name">${s.name}</p>` : ''}
+    </li>`;
+  $('#ideation-more').innerHTML = ODD.ideation.slice(1).map((s, k) => card('ideation', 'ideation', 'ideation', s, k + 1)).join('');
+  $('#coords').innerHTML = ODD.coordinates.map((s, i) => card('coordinates', 'coordinates', 'coord', s, i)).join('');
+  $('#stripes-list').innerHTML = ODD.stripes.map((s, i) => card('stripes', 'stripes', 'stripe', s, i)).join('');
+  $$('#ideation-more, #coords, #stripes-list').forEach((l) => l.addEventListener('click', (e) => {
+    const b = e.target.closest('.pop'); if (b) open(b.dataset.gallery, +b.dataset.index);
+  }));
+  // the first study opens the rest, which pop out one by one
+  const ideaBtn = $('#ideation-btn'), ideaMore = $('#ideation-more');
+  ideaBtn.setAttribute('aria-label', `${ODD.ideation[0].alt}. Show more studies`);
+  ideaBtn.addEventListener('click', () => {
+    const opening = ideaMore.hidden;
+    ideaMore.hidden = !opening;
+    ideaBtn.classList.toggle('is-open', opening);
+    ideaBtn.setAttribute('aria-expanded', opening);
+    ideaBtn.setAttribute('aria-label', `${ODD.ideation[0].alt}. ${opening ? 'Hide' : 'Show'} more studies`);
+    if (opening && hasGsap && !reduce) {
+      gsap.fromTo($$('.card', ideaMore), { opacity: 0, scale: 0.4, y: -80, rotate: (i) => (i - 1.5) * 12 },
+        { opacity: 1, scale: 1, y: 0, rotate: 0, duration: 0.9, ease: 'back.out(1.5)', stagger: 0.12, clearProps: 'transform' });
+    }
+    if (hasGsap) ScrollTrigger.refresh();
+    if (opening) setTimeout(() => ideaMore.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 250);
+  });
   $('#insp').addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open('inspiration', +b.dataset.index); });
   lb.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
@@ -153,6 +185,11 @@
   gsap.from('.hero__text > *', { opacity: 0, y: 40, duration: 1.1, ease: 'power3.out', stagger: 0.15, delay: 0.4 });
   gsap.from('.hero__frame', { opacity: 0, y: 30, scale: 0.97, duration: 1.2, ease: 'power3.out' });
   $$('.block__title').forEach((t) => gsap.from(t, { opacity: 0, x: -40, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: t, start: 'top 85%' } }));
+  gsap.from('.ideation__lead', { opacity: 0, y: 60, rotate: -3, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.ideation', start: 'top 82%' } });
+  ScrollTrigger.batch('#coords .card, #stripes-list .card', {
+    start: 'top 92%',
+    onEnter: (els) => gsap.from(els, { opacity: 0, y: 60, duration: 1, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity' }),
+  });
   ScrollTrigger.batch('.insp__item', {
     start: 'top 92%',
     onEnter: (els) => gsap.from(els, { opacity: 0, y: 60, rotate: (i) => (i % 2 ? 5 : -5), duration: 1, ease: 'power3.out', stagger: 0.08, clearProps: 'transform,opacity' }),
