@@ -242,7 +242,7 @@
     start: 'top 92%',
     onEnter: (els) => gsap.from(els, { opacity: 0, y: 60, rotate: (i) => (i % 2 ? 5 : -5), duration: 1, ease: 'power3.out', stagger: 0.08, clearProps: 'transform,opacity' }),
   });
-  gsap.from('.about__name, .about__kicker, .about__text p', { opacity: 0, y: 40, duration: 1.1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.about', start: 'top 75%' } });
+  gsap.from('.about__name, .about__kicker, .about__photo, .about__text p', { opacity: 0, y: 40, duration: 1.1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.about', start: 'top 75%' } });
   gsap.from('.concept__text', { opacity: 0, y: 40, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.concept', start: 'top 70%' } });
   gsap.from('.keywords li', { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out', stagger: 0.05, scrollTrigger: { trigger: '.keywords', start: 'top 88%' } });
   gsap.from('.palette li', { scale: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.06, scrollTrigger: { trigger: '.palette', start: 'top 92%' } });
