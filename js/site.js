@@ -161,6 +161,7 @@
     'mirage-variations': M.variations.map((v, i) => ({ src: `${MB}variations/variation-${i + 1}.webp`, alt: v.alt })),
     ...Object.fromEntries(['transfer', 'block', 'screen'].map((k) =>
       ['sd-' + k, SURFACE[k].map((alt, i) => ({ src: `assets/img/surface/${k}-${i + 1}.webp`, alt }))])),
+    wp: WEAVE.pieces.map((w, i) => ({ src: `assets/img/weave/weave-${i + 1}.webp`, alt: w.alt })),
     'sd-main': [{ src: 'assets/img/surface/main-1.webp', alt: SURFACE.main }],
   };
   const lb = $('#lightbox'), lbImg = $('#lightbox-img'), lbCap = $('#lightbox-cap');
@@ -219,7 +220,24 @@
     const ul = document.getElementById(btn.getAttribute('aria-controls'));
     btn.addEventListener('click', () => sdToggle(btn, ul, () => sdPop($$('.sd-item', ul))));
   });
-  $$('#doors, #mirage, #surface').forEach((sec) => sec.addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open(+b.dataset.index, b.dataset.gallery); }));
+  /* ---------- weave projects: the pieces scatter out from the centre image ---- */
+  const wpBoard = $('#wp-board'), wpBtn = $('#wp-btn'), wpList = $('#wp-pieces');
+  wpList.innerHTML = WEAVE.pieces.map((w, i) => `
+    <li class="wp-piece" style="--x:${w.x}%; --y:${w.y}%; --r:${w.r}deg; --d:${i * 0.09}s">
+      <button class="pop" data-gallery="wp" data-index="${i}" aria-label="View larger: ${w.alt}" tabindex="-1">
+        <img src="assets/img/weave/weave-${i + 1}-sm.webp" alt="${w.alt}" loading="lazy" decoding="async">
+      </button>
+    </li>`).join('');
+  wpBtn.setAttribute('aria-label', `${WEAVE.main}. Scatter the weaves around it`);
+  wpBtn.addEventListener('click', () => {
+    const opening = !wpBoard.classList.contains('is-open');
+    wpBoard.classList.toggle('is-open', opening);
+    wpBtn.classList.toggle('is-open', opening);
+    wpBtn.setAttribute('aria-expanded', opening);
+    $$('.pop', wpList).forEach((b) => b.tabIndex = opening ? 0 : -1);
+    if (hasGsap) setTimeout(() => ScrollTrigger.refresh(), 900);
+  });
+  $$('#doors, #mirage, #surface, #weave-projects').forEach((sec) => sec.addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open(+b.dataset.index, b.dataset.gallery); }));
   document.querySelectorAll('.print__img').forEach((b) => b.addEventListener('click', () => open(0, b.dataset.gallery)));
   lb.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
