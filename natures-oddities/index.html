@@ -26,6 +26,7 @@
       <a href="#ideation">Ideation</a>
       <a href="#coordinates">Coordinates</a>
       <a href="#stripes">Stripes</a>
+      <a href="#crafts">Crafts</a>
     </nav>
     <button class="nav__btn" id="replay" aria-label="Replay intro animation" title="Replay intro">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -122,6 +123,59 @@
     <section class="block" id="stripes" aria-labelledby="stripes-title">
       <h2 class="block__title" id="stripes-title"><i>07</i> Stripes &amp; checks</h2>
       <ul class="stripes" id="stripes-list"></ul>
+    </section>
+
+    <!-- ===================== TIE DYE SWATCHES ===================== -->
+    <section class="block crafts" id="crafts" aria-labelledby="tiedye-title">
+      <h2 class="block__title" id="tiedye-title">
+        <button class="head-toggle" aria-expanded="false" aria-controls="tiedye-body">
+          <i>08</i> Tie dye swatches <span class="head-toggle__icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <p class="head-hint">Tap the heading to open shibori &amp; batik</p>
+      <div class="crafts__body" id="tiedye-body" hidden>
+        <h3 class="crafts__sub">Shibori</h3>
+        <div class="reveal" data-set="shibori">
+          <button class="reveal__lead" aria-expanded="false" aria-controls="shibori-track">
+            <img src="assets/img/craft/shibori-1-sm.webp" alt="" loading="lazy" decoding="async">
+            <span class="ideation__hint"><b>✦</b> <span class="t-open">Tap to see more shibori</span><span class="t-close">Hide</span></span>
+          </button>
+          <ul class="reveal__track" id="shibori-track" hidden></ul>
+        </div>
+        <h3 class="crafts__sub">Batik</h3>
+        <div class="reveal" data-set="batik">
+          <button class="reveal__lead" aria-expanded="false" aria-controls="batik-track">
+            <img src="assets/img/craft/batik-1-sm.webp" alt="" loading="lazy" decoding="async">
+            <span class="ideation__hint"><b>✦</b> <span class="t-open">Tap to see more batik</span><span class="t-close">Hide</span></span>
+          </button>
+          <ul class="reveal__track" id="batik-track" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EMBROIDERY ===================== -->
+    <section class="block crafts" id="embroidery" aria-labelledby="emb-title">
+      <h2 class="block__title" id="emb-title">
+        <button class="head-toggle" aria-expanded="false" aria-controls="embroidery-body">
+          <i>09</i> Embroidery <span class="head-toggle__icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <p class="head-hint">Tap the heading to see the pieces</p>
+      <div class="crafts__body" id="embroidery-body" hidden>
+        <ul class="reveal__track reveal__track--open" id="embroidery-track"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== WEAVE ===================== -->
+    <section class="block crafts" id="weave" aria-labelledby="weave-title">
+      <h2 class="block__title" id="weave-title"><i>10</i> Weave</h2>
+      <div class="reveal" data-set="weave">
+          <button class="reveal__lead" aria-expanded="false" aria-controls="weave-track">
+            <img src="assets/img/craft/weave-1-sm.webp" alt="" loading="lazy" decoding="async">
+            <span class="ideation__hint"><b>✦</b> <span class="t-open">Tap to see more weaves</span><span class="t-close">Hide</span></span>
+          </button>
+          <ul class="reveal__track" id="weave-track" hidden></ul>
+        </div>
     </section>
 
     <footer class="footer">

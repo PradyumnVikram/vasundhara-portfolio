@@ -66,4 +66,32 @@ window.ODD = {
     { name: 'Crimson & cerulean check', alt: 'Chalky check in crimson, cerulean and olive' },
     { name: 'Oxblood & lime grid', alt: 'Fine scratched grid check in oxblood and lime' },
   ],
+
+  // craft swatches: the first of each set is the lead image, the rest slide out on click
+  craft: {
+    shibori: [
+      'Shibori in black and ivory: scattered resist blooms on black',
+      'Indigo shibori: clamped and folded star bursts',
+      'Wine and blush shibori: a pleated circle radiating from the centre',
+      'Indigo shibori: two zigzag bands of stitched resist',
+      'Oxblood shibori: rows of fern-like resist marks',
+    ],
+    batik: [
+      'Batik: cracked ivory lilies on deep maroon',
+      'Batik: stars and spirals on a violet and rust ground',
+      'Batik: a cat among golden swirls on navy',
+      'Batik: a swirling starry night sky in indigo and ivory',
+    ],
+    embroidery: [
+      'Embroidery on navy: running-stitch bands, mirror work and leaf shapes in pink, green and maroon',
+      'Embroidery on navy: orange running-stitch triangles with beaded mirror work',
+    ],
+    weave: [
+      'Woven sampler in mustard, aubergine and lilac twills, finished with tassels',
+      'Weave in mustard and aubergine: plain, twill and diamond blocks',
+      'Weave in mustard and aubergine: herringbone and twill stripes',
+      'Weave in mustard and aubergine: waffle and honeycomb textures',
+      'Weave in mustard and aubergine: basket-weave stripes',
+    ],
+  },
 };

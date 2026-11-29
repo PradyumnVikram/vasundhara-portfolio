@@ -46,6 +46,8 @@
     repeat: ODD.repeat.map((s) => ({ src: `${IMG}${s.src}.webp`, alt: `${s.name}: ${s.alt}` })),
     ideation: ODD.ideation.map((s, i) => ({ src: `${IMG}ideation/ideation-${i + 1}.webp`, alt: s.alt })),
     coordinates: ODD.coordinates.map((s, i) => ({ src: `${IMG}coordinates/coord-${i + 1}.webp`, alt: `${s.name}: ${s.alt}` })),
+    ...Object.fromEntries(Object.entries(ODD.craft).map(([k, list]) =>
+      [k, list.map((alt, i) => ({ src: `${IMG}craft/${k}-${i + 1}.webp`, alt }))])),
     stripes: ODD.stripes.map((s, i) => ({ src: `${IMG}stripes/stripe-${i + 1}.webp`, alt: `${s.name}: ${s.alt}` })),
   };
   const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
@@ -93,6 +95,52 @@
     if (hasGsap) ScrollTrigger.refresh();
     if (opening) setTimeout(() => ideaMore.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 250);
   });
+  /* ---------- craft swatches ---------------------------------------------- */
+  const craftCard = (set, alt, i) => `
+    <li class="card">
+      <button class="pop" data-gallery="${set}" data-index="${i}" aria-label="View larger: ${alt}">
+        <img src="${IMG}craft/${set}-${i + 1}-sm.webp" alt="${alt}" loading="lazy" decoding="async">
+      </button>
+    </li>`;
+  const popIn = (items) => {
+    if (!hasGsap || reduce) return;
+    gsap.fromTo(items, { opacity: 0, scale: 0.4, x: 80, rotate: (i) => (i % 2 ? 8 : -8) },
+      { opacity: 1, scale: 1, x: 0, rotate: 0, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.14, clearProps: 'transform' });
+  };
+  const toggle = (btn, panel, opening) => {
+    panel.hidden = !opening;
+    btn.setAttribute('aria-expanded', opening);
+    btn.classList.toggle('is-open', opening);
+    if (hasGsap) ScrollTrigger.refresh();
+  };
+  // a lead image: the rest slide out one by one beside it
+  $$('.reveal').forEach((r) => {
+    const set = r.dataset.set, list = ODD.craft[set];
+    const lead = $('.reveal__lead', r), track = $('.reveal__track', r);
+    lead.setAttribute('aria-label', `${list[0]}. Show more`);
+    track.innerHTML = list.slice(1).map((alt, k) => craftCard(set, alt, k + 1)).join('');
+    lead.addEventListener('click', () => {
+      const opening = track.hidden;
+      toggle(lead, track, opening);
+      if (opening) { track.scrollLeft = 0; popIn($$('.card', track)); setTimeout(() => track.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), 250); }
+    });
+  });
+  $('#embroidery-track').innerHTML = ODD.craft.embroidery.map((alt, i) => craftCard('embroidery', alt, i)).join('');
+  // headings that open their section
+  $$('.head-toggle').forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', () => {
+      const opening = panel.hidden;
+      toggle(btn, panel, opening);
+      if (opening && hasGsap && !reduce) {
+        gsap.fromTo($$('.crafts__sub, .reveal, #embroidery-track .card', panel), { opacity: 0, y: 40, scale: 0.9 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.4)', stagger: 0.15, clearProps: 'transform' });
+      }
+    });
+  });
+  $$('.crafts').forEach((sec) => sec.addEventListener('click', (e) => {
+    const b = e.target.closest('.pop'); if (b) open(b.dataset.gallery, +b.dataset.index);
+  }));
   $('#insp').addEventListener('click', (e) => { const b = e.target.closest('.pop'); if (b) open('inspiration', +b.dataset.index); });
   lb.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
